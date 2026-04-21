@@ -1,7 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
 
-# Configuration
 MAX_WRONG = 6
 COLORS = {"bg": "#0f0f1a", "card": "#1a1a2e", "accent": "#e94560", "green": "#0aea8a", "text": "#eaeaea"}
 
@@ -44,7 +43,6 @@ class Hangman:
         self.clear()
         self.word, self.hint, self.guessed, self.wrong = word, hint, set(), 0
         
-        # UI Layout
         tk.Label(self.container, text=f"HINT: {self.hint}", bg=COLORS["card"], fg=COLORS["text"], font=("Arial", 12)).pack(fill="x", pady=10)
         
         self.canvas = tk.Canvas(self.container, width=200, height=220, bg=COLORS["bg"], highlightthickness=0)
@@ -70,7 +68,6 @@ class Hangman:
         for l in lines: self.canvas.create_line(*l, fill="white", width=3)
 
     def draw_man(self):
-        # Coordinates for: Head, Body, L-Arm, R-Arm, L-Leg, R-Leg
         parts = [("oval", (120, 50, 160, 90)), ("line", (140, 90, 140, 150)),
                  ("line", (140, 100, 110, 120)), ("line", (140, 100, 170, 120)),
                  ("line", (140, 150, 110, 180)), ("line", (140, 150, 170, 180))]
